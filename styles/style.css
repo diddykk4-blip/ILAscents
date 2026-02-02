@@ -1,0 +1,926 @@
+/* --- Variables --- */
+:root {
+    --primary-dark: #0F1A15;
+    --primary-gold: #C5A059;
+    --secondary-beige: #E8DCCA;
+    --accent-white: #FFFFFF;
+
+    --font-serif: 'Playfair Display', serif;
+    --font-display: 'Cinzel', serif;
+    --font-sans: 'Montserrat', sans-serif;
+    --font-body: 'Lato', sans-serif;
+}
+
+/* --- Reset & Base --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--font-body);
+    background-color: var(--primary-dark);
+    color: var(--accent-white);
+    overflow-x: hidden;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+    transition: 0.3s;
+}
+
+ul {
+    list-style: none;
+}
+
+/* --- Typography --- */
+h1,
+h2,
+h3 {
+    font-family: var(--font-serif);
+    font-weight: 400;
+}
+
+.hero-title {
+    font-family: var(--font-display);
+    font-size: 4rem;
+    letter-spacing: 0.1em;
+    color: var(--accent-white);
+    text-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+}
+
+.section-title {
+    font-size: 3rem;
+    margin-bottom: 1.5rem;
+    color: var(--accent-white);
+}
+
+.massive-text {
+    font-family: var(--font-sans);
+    font-weight: 800;
+    font-size: 15vw;
+    line-height: 1;
+    color: #000;
+    opacity: 0.1;
+    /* Effect for background text */
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+/* --- Buttons --- */
+.btn {
+    padding: 15px 50px;
+    /* Increased side padding for shape */
+    font-family: var(--font-sans);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    cursor: pointer;
+    border: none;
+    transition: all 0.3s ease;
+    /* Hexagon Shape */
+    clip-path: polygon(15px 0, 100% 0, 100% 50%, 100% 100%, 15px 100%, 0 50%);
+    /* Actually, a symmetric hexagon requires cuts on both sides if that's the "hexagonal" look resembling a gem/bottle */
+    /* Let's do the requested "top and bottom slanted" (which implies points on left and right or top and bottom?) */
+    /* User said "top and bottom of the buttons to be slanted like hexagonal shape". */
+    /* Interpreting as horizontal hexagon (points left/right) is standard for buttons. */
+    /* Let's align with "Product Shape" (User likely means the cap or the silhouette). */
+    /* Let's try a symmetrical horizontal hexagon: points at left/right center. */
+    clip-path: polygon(20px 0, calc(100% - 20px) 0, 100% 50%, calc(100% - 20px) 100%, 20px 100%, 0 50%);
+}
+
+.btn-outline {
+    background: rgba(197, 160, 89, 0.15);
+    /* Glassy Gold */
+    border: none;
+    /* Borders don't work well with clip-path */
+    color: var(--primary-gold);
+}
+
+.btn-outline:hover {
+    background: var(--primary-gold);
+    color: var(--primary-dark);
+}
+
+.btn-gold {
+    background: var(--primary-gold);
+    color: var(--primary-dark);
+}
+
+.btn-gold:hover {
+    background: #b08d4a;
+}
+
+.btn-black {
+    background: var(--primary-dark);
+    color: var(--accent-white);
+}
+
+.btn-black:hover {
+    background: #000;
+}
+
+/* --- Navigation --- */
+.navbar {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    padding: 20px 50px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 1000;
+    background: transparent;
+    /* Changed via JS on scroll */
+    transition: background 0.4s;
+}
+
+.navbar.scrolled {
+    background: rgba(15, 26, 21, 0.95);
+    backdrop-filter: blur(10px);
+}
+
+.nav-link,
+.cart-link {
+    font-family: var(--font-sans);
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-right: 20px;
+}
+
+.logo {
+    font-family: var(--font-display);
+    font-size: 2rem;
+    font-weight: 700;
+    letter-spacing: 5px;
+}
+
+/* --- Hero Section --- */
+.hero-section {
+    position: relative;
+    height: 100vh;
+    width: 100%;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.hero-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: #000;
+}
+
+#hero-canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: brightness(0.4);
+}
+
+.hero-content {
+    position: relative;
+    /* Ensure text sits above the background */
+    background: rgba(0, 0, 0, 0.3);
+    /* Legibility overlay */
+    padding: 40px;
+    border-radius: 4px;
+}
+
+.hero-subtitle {
+    font-size: 1.5rem;
+    margin-bottom: 2rem;
+    font-weight: 300;
+}
+
+/* --- Section 1: Pepe --- */
+.split-layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+.text-side {
+    flex: 1;
+    background-color: #0a1f15;
+    /* Deep Emerald */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 80px;
+    position: relative;
+    overflow: hidden;
+}
+
+.floating-text-bg {
+    position: absolute;
+    top: 50%;
+    left: 10%;
+    transform: translateY(-50%) rotate(-90deg);
+    font-family: var(--font-display);
+    font-size: 15rem;
+    color: rgba(255, 255, 255, 0.03);
+    z-index: 0;
+    pointer-events: none;
+}
+
+.content-wrapper {
+    position: relative;
+    z-index: 1;
+}
+
+.image-side {
+    flex: 1;
+}
+
+.image-side img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.quote {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 1.2rem;
+    color: var(--primary-gold);
+    margin: 20px 0;
+    border-left: 1px solid var(--primary-gold);
+    padding-left: 20px;
+}
+
+.olfactory-pyramid {
+    margin: 30px 0;
+    font-size: 0.9rem;
+    line-height: 1.6;
+    color: #ccc;
+}
+
+/* --- Section 2: Royal --- */
+.royal-section {
+    position: relative;
+    min-height: 100vh;
+    background-color: var(--secondary-beige);
+    color: var(--primary-dark);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    padding: 100px 50px;
+    /* Add padding for breathing room */
+}
+
+.royal-content-wrapper {
+    position: relative;
+    width: 100%;
+    max-width: 1400px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    z-index: 2;
+    /* Content above background text */
+    gap: 80px;
+    /* Space between image and text */
+}
+
+.royal-text-layer {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 0;
+    width: 100%;
+    text-align: center;
+    pointer-events: none;
+}
+
+.royal-image-layer {
+    flex: 1;
+    position: relative;
+    z-index: 2;
+    display: flex;
+    justify-content: center;
+}
+
+.royal-image-layer img {
+    max-width: 80%;
+    /* Prevent it from being too huge */
+    height: auto;
+    display: block;
+    box-shadow: 20px 20px 60px rgba(15, 26, 21, 0.2);
+    border-radius: 2px;
+    /* Slight softening */
+    transition: transform 0.5s ease;
+}
+
+.royal-image-layer img:hover {
+    transform: scale(1.02);
+}
+
+.royal-details {
+    flex: 1;
+    position: relative;
+    z-index: 3;
+    /* Removed absolute positioning */
+    background: transparent;
+    padding: 0;
+    box-shadow: none;
+    text-align: left;
+    backdrop-filter: none;
+}
+
+.overlay-headline {
+    font-family: var(--font-display);
+    font-size: 3.5rem;
+    /* Larger, more impactful */
+    margin-bottom: 25px;
+    text-transform: uppercase;
+    border-bottom: none;
+    display: block;
+    line-height: 1.1;
+    color: var(--primary-dark);
+}
+
+.overlay-subtext {
+    font-family: var(--font-serif);
+    font-size: 1.1rem;
+    margin-bottom: 40px;
+    line-height: 1.8;
+    color: #333;
+    max-width: 90%;
+}
+
+.olfactory-list {
+    display: flex;
+    gap: 15px;
+    font-family: var(--font-sans);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-size: 0.85rem;
+    color: var(--primary-gold);
+    font-weight: 700;
+    margin-bottom: 40px;
+}
+
+.olfactory-list span {
+    position: relative;
+}
+
+/* Remove bullets and use spacing/borders if needed, or keep bullets */
+.olfactory-list span:not(:last-child)::after {
+    content: "•";
+    position: absolute;
+    right: -10px;
+    color: #ccc;
+    display: none;
+    /* Hide default bullets, using flex gap */
+}
+
+
+
+/* --- About Section --- */
+.about-section {
+    /* background-color: #000; */
+    /* Deep multi-layered background */
+    background:
+        radial-gradient(circle at 50% 30%, rgba(10, 31, 21, 0.8) 0%, rgba(5, 5, 5, 1) 70%),
+        linear-gradient(180deg, #050505 0%, #0a1f15 50%, #050505 100%);
+    position: relative;
+    color: var(--secondary-beige);
+    padding: 120px 50px;
+    text-align: center;
+    overflow: hidden;
+}
+
+.about-section::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60%;
+    height: 100%;
+    background: radial-gradient(circle, rgba(197, 160, 89, 0.08) 0%, transparent 70%);
+    z-index: 0;
+    pointer-events: none;
+    filter: blur(50px);
+}
+
+.about-container {
+    position: relative;
+    z-index: 1;
+    /* Ensure text is above the glow */
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.about-title {
+    font-family: var(--font-sans);
+    font-size: 0.9rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+    color: var(--accent-white);
+}
+
+.about-subtitle {
+    font-family: var(--font-display);
+    font-size: 2.5rem;
+    margin-bottom: 50px;
+    line-height: 1.2;
+}
+
+.about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 50px;
+    text-align: left;
+    margin-bottom: 50px;
+}
+
+.about-column h4 {
+    color: var(--primary-gold);
+    margin-bottom: 20px;
+    font-family: var(--font-sans);
+    text-transform: uppercase;
+}
+
+.about-column p {
+    font-size: 1rem;
+    line-height: 1.8;
+    color: #ccc;
+}
+
+.about-footer {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 1.5rem;
+    color: var(--accent-white);
+}
+
+/* --- Footer --- */
+.site-footer {
+    background-color: #050505;
+    padding: 60px 20px;
+    text-align: center;
+    border-top: 1px solid #222;
+}
+
+.newsletter h4 {
+    margin-bottom: 20px;
+}
+
+.signup-form input {
+    padding: 15px 30px;
+    border: none;
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+    margin-right: 10px;
+    clip-path: polygon(20px 0, calc(100% - 20px) 0, 100% 50%, calc(100% - 20px) 100%, 20px 100%, 0 50%);
+    outline: none;
+    width: 300px;
+    text-align: center;
+}
+
+.signup-form button {
+    background: var(--primary-gold);
+    /* Solid gold for contrast */
+    border: none;
+    color: var(--primary-dark);
+    font-weight: 700;
+    padding: 10px 20px;
+    cursor: pointer;
+    text-transform: uppercase;
+}
+
+.socials {
+    margin: 30px 0;
+}
+
+.socials a {
+    margin: 0 10px;
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    letter-spacing: 1px;
+}
+
+.copyright {
+    font-size: 0.7rem;
+    color: #555;
+}
+
+/* --- Animations --- */
+.fade-in-up {
+    opacity: 0;
+    transform: translateY(30px);
+    animation: fadeInUp 0.8s forwards;
+}
+
+.delay-1 {
+    animation-delay: 0.2s;
+}
+
+.delay-2 {
+    animation-delay: 0.4s;
+}
+
+@keyframes fadeInUp {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.reveal {
+    opacity: 0;
+    transform: translateY(50px);
+    transition: all 1s ease;
+}
+
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* --- Responsive --- */
+@media (max-width: 768px) {
+    .split-layout {
+        flex-direction: column-reverse;
+    }
+
+    .text-side {
+        padding: 40px 20px;
+    }
+
+    .hero-title {
+        font-size: 2.5rem;
+    }
+
+    .about-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .massive-text {
+        font-size: 20vw;
+    }
+
+    /* Royal Section Mobile */
+    .royal-section {
+        padding: 60px 20px;
+    }
+
+    .royal-content-wrapper {
+        flex-direction: column;
+        gap: 40px;
+    }
+
+    .royal-image-layer img {
+        max-width: 100%;
+        box-shadow: 10px 10px 30px rgba(0, 0, 0, 0.2);
+    }
+
+    .royal-details {
+        text-align: center;
+        padding: 0 10px;
+    }
+
+    .overlay-headline {
+        font-size: 2rem;
+    }
+
+    .olfactory-list {
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+}
+
+/* --- Shop Page Styles --- */
+.shop-page {
+    background-color: var(--secondary-beige);
+    color: var(--primary-dark);
+}
+
+.shop-header {
+    padding: 150px 50px 50px;
+    position: relative;
+    text-align: left;
+}
+
+.shop-title {
+    font-family: var(--font-sans);
+    font-weight: 800;
+    font-size: 8vw;
+    line-height: 0.9;
+    text-transform: uppercase;
+    color: var(--primary-dark);
+    letter-spacing: -2px;
+}
+
+.circle-badge {
+    position: absolute;
+    top: 120px;
+    right: 10%;
+    width: 150px;
+    height: 150px;
+    animation: rotate 20s linear infinite;
+}
+
+.circle-badge svg {
+    width: 100%;
+    height: 100%;
+    fill: var(--primary-dark);
+}
+
+.circle-badge text {
+    font-family: var(--font-sans);
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    fill: var(--primary-dark);
+    text-transform: uppercase;
+}
+
+@keyframes rotate {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* --- Unified Dual Showcase --- */
+.shop-container {
+    max-width: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+.dual-showcase {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 50px;
+    gap: 50px;
+}
+
+.massive-bg-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 100%;
+    text-align: center;
+    font-family: var(--font-display);
+    font-size: 20vw;
+    font-weight: 700;
+    color: rgba(15, 26, 21, 0.05);
+    /* Very subtle background text */
+    z-index: 0;
+    white-space: nowrap;
+    pointer-events: none;
+    line-height: 1;
+}
+
+.massive-bg-text .divider {
+    color: var(--primary-gold);
+    margin: 0 20px;
+}
+
+.product-card {
+    position: relative;
+    z-index: 1;
+    width: 400px;
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(5px);
+    padding: 20px;
+    transition: transform 0.4s ease;
+    border: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.product-card:hover {
+    transform: translateY(-20px);
+    z-index: 2;
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.1);
+}
+
+.card-pepe {
+    margin-top: -100px;
+    /* Offset for asymmetrical overlap look */
+}
+
+.card-royal {
+    margin-top: 100px;
+}
+
+.img-frame {
+    width: 100%;
+    height: 500px;
+    overflow: hidden;
+    margin-bottom: 20px;
+}
+
+.img-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.8s ease;
+}
+
+.product-card:hover .img-frame img {
+    transform: scale(1.1);
+}
+
+.card-info h2 {
+    font-family: var(--font-display);
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+    color: var(--primary-dark);
+}
+
+.card-info p {
+    font-family: var(--font-serif);
+    font-size: 1rem;
+    margin-bottom: 20px;
+    color: #555;
+    font-style: italic;
+}
+
+.price-action-compact {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid rgba(0, 0, 0, 0.1);
+    padding-top: 15px;
+}
+
+.price-action-compact span {
+    font-family: var(--font-sans);
+    font-weight: 700;
+    font-size: 1.1rem;
+}
+
+/* Reuse existing button styles but ensure they fit */
+.btn-sm {
+    padding: 10px 20px;
+    clip-path: polygon(10px 0, calc(100% - 10px) 0, 100% 50%, calc(100% - 10px) 100%, 10px 100%, 0 50%);
+}
+
+/* --- Mobile Stack for Showcase --- */
+@media (max-width: 900px) {
+    .dual-showcase {
+        flex-direction: column;
+        height: auto;
+        padding: 50px 20px;
+    }
+
+    .massive-bg-text {
+        font-size: 10vw;
+        /* Smaller text on mobile to fit */
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .massive-bg-text .divider {
+        display: none;
+    }
+
+    .card-pepe,
+    .card-royal {
+        margin-top: 0;
+        width: 100%;
+        max-width: 400px;
+    }
+}
+
+/* --- Combo Section --- */
+.combo-section {
+    padding: 150px 50px;
+    background: #e2d6c2;
+    /* Slightly darker shade */
+    display: flex;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.combo-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 100px;
+    max-width: 1200px;
+    width: 100%;
+}
+
+.combo-visual {
+    position: relative;
+    width: 500px;
+    height: 600px;
+}
+
+.combo-img-1 {
+    position: absolute;
+    width: 350px;
+    height: 450px;
+    object-fit: cover;
+    top: 0;
+    left: 0;
+    z-index: 1;
+    box-shadow: 20px 20px 40px rgba(0, 0, 0, 0.1);
+}
+
+.combo-img-2 {
+    position: absolute;
+    width: 350px;
+    height: 450px;
+    object-fit: cover;
+    bottom: 0;
+    right: 0;
+    z-index: 2;
+    box-shadow: -20px -20px 40px rgba(0, 0, 0, 0.1);
+}
+
+.combo-text {
+    flex: 1;
+}
+
+.offer-badge {
+    background: var(--primary-gold);
+    color: var(--primary-dark);
+    padding: 5px 15px;
+    font-family: var(--font-sans);
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    display: inline-block;
+    margin-bottom: 20px;
+}
+
+.combo-title {
+    font-family: var(--font-display);
+    font-size: 4rem;
+    line-height: 1;
+    margin-bottom: 30px;
+    color: var(--primary-dark);
+}
+
+.combo-price {
+    margin: 30px 0;
+    font-family: var(--font-sans);
+    font-size: 1.5rem;
+}
+
+.original-price {
+    text-decoration: line-through;
+    opacity: 0.5;
+    margin-right: 15px;
+}
+
+.new-price {
+    font-weight: 700;
+    color: var(--primary-gold);
+}
+
+/* --- Shop Responsive --- */
+@media (max-width: 900px) {
+
+    /* (Styles moved up to .dual-showcase definitions) */
+    .circle-badge {
+        top: 20px;
+        right: 20px;
+        width: 100px;
+        height: 100px;
+    }
+
+    .combo-wrapper {
+        flex-direction: column;
+    }
+
+    .combo-visual {
+        width: 100%;
+        height: 500px;
+    }
+
+    .combo-img-1,
+    .combo-img-2 {
+        width: 70%;
+        height: 350px;
+    }
+}

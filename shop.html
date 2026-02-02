@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ÌLÀ Scents | Shop The Collection</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Lato:wght@300;400;700&family=Montserrat:wght@300;400;600&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap"
+        rel="stylesheet">
+    <!-- Styles -->
+    <link rel="stylesheet" href="styles/style.css">
+</head>
+
+<body class="shop-page">
+
+    <!-- Navigation -->
+    <nav class="navbar scrolled">
+        <div class="nav-left">
+            <a href="index.html" class="nav-link">Home</a>
+            <a href="shop.html" class="nav-link active">Shop</a>
+        </div>
+        <div class="nav-center">
+            <a href="index.html" class="logo">ÌLÀ</a>
+        </div>
+        <div class="nav-right">
+            <a href="#" class="cart-link">Cart (<span id="cart-count">0</span>)</a>
+        </div>
+    </nav>
+
+    <!-- Header Section -->
+    <header class="shop-header">
+        <div class="header-container">
+            <h1 class="shop-title">SCENTS THAT<br>SPEAK</h1>
+            <div class="circle-badge">
+                <svg viewBox="0 0 100 100" width="100" height="100">
+                    <path id="circlePath" d="M 50, 50 m -37, 0 a 37,37 0 1,1 74,0 a 37,37 0 1,1 -74,0"
+                        fill="transparent" />
+                    <text>
+                        <textPath xlink:href="#circlePath">
+                            UNSPOKEN ALCHEMY • EST 2026 •
+                        </textPath>
+                    </text>
+                </svg>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Shop Grid -->
+    <main class="shop-container">
+
+        <!-- Dual Showcase Section -->
+        <section class="dual-showcase">
+            <div class="massive-bg-text">
+                <span>WILD</span>
+                <span class="divider">/</span>
+                <span>NOBLE</span>
+            </div>
+
+            <div class="product-card card-pepe">
+                <div class="img-frame">
+                    <img src="assets/pepe_model.png" alt="PÉPÉ">
+                </div>
+                <div class="card-info">
+                    <h2>PÉPÉ</h2>
+                    <p>The essence of the rainforest.</p>
+                    <div class="price-action-compact">
+                        <span>$145.00</span>
+                        <button class="btn btn-gold btn-sm" onclick="addToCart('PÉPÉ')">+</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card card-royal">
+                <div class="img-frame">
+                    <img src="assets/royal_gentleman.png" alt="ROYAL">
+                </div>
+                <div class="card-info">
+                    <h2>ROYAL</h2>
+                    <p>Executive confidence.</p>
+                    <div class="price-action-compact">
+                        <span>$165.00</span>
+                        <button class="btn btn-black btn-sm" onclick="addToCart('ROYAL')">+</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Combo Section -->
+    <section class="combo-section">
+        <div class="combo-wrapper">
+            <div class="combo-visual">
+                <img src="assets/pepe_model.png" alt="Pepe" class="combo-img-1">
+                <img src="assets/royal_gentleman.png" alt="Royal" class="combo-img-2">
+            </div>
+            <div class="combo-text">
+                <span class="offer-badge">BUNDLE OFFER</span>
+                <h2 class="combo-title">THE ALCHEMIST'S SET</h2>
+                <p>Master the duality of nature and command. Own both signatures at a privileged rate.</p>
+                <div class="combo-price">
+                    <span class="original-price">$310.00</span>
+                    <span class="new-price">$260.00</span>
+                </div>
+                <!-- Hexagonal button -->
+                <button class="btn btn-gold" onclick="addToCart('The Alchemist Set')">Acquire The Set</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="footer-content">
+            <div class="socials">
+                <a href="#">Instagram</a>
+                <a href="#">Twitter</a>
+            </div>
+            <p class="copyright">© 2026 ÌLÀ Scents.</p>
+        </div>
+    </footer>
+
+    <script src="scripts/script.js"></script>
+</body>
+
+</html>

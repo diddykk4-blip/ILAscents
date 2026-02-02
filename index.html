@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ÌLÀ Scents | Unspoken Alchemy</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Lato:wght@300;400;700&family=Montserrat:wght@300;400;600&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap"
+        rel="stylesheet">
+    <!-- Styles -->
+    <link rel="stylesheet" href="styles/style.css">
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-left">
+            <a href="shop.html" class="nav-link">Shop</a>
+            <a href="#about" class="nav-link">Our Story</a>
+        </div>
+        <div class="nav-center">
+            <a href="#" class="logo">ÌLÀ</a>
+        </div>
+        <div class="nav-right">
+            <a href="#" class="cart-link">Cart (<span id="cart-count">0</span>)</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero-section">
+        <div class="hero-bg">
+            <img src="assets/hero_pepe_splash.png" alt="PÉPÉ Perfume Splash" style="display: none;">
+            <!-- Hidden, replaced by canvas -->
+            <canvas id="hero-canvas"></canvas>
+        </div>
+        <div class="hero-content">
+            <h1 class="hero-title fade-in-up">UNSPOKEN ALCHEMY</h1>
+            <p class="hero-subtitle fade-in-up delay-1">A fragrance that marks your presence.</p>
+            <a href="#pepe" class="btn btn-outline fade-in-up delay-2">Discover PÉPÉ</a>
+        </div>
+    </header>
+
+    <!-- Section 1: PÉPÉ -->
+    <section id="pepe" class="product-section pepe-section">
+        <div class="split-layout">
+            <div class="text-side bg-dark-green">
+                <div class="floating-text-bg">PÉPÉ</div>
+                <div class="content-wrapper reveal">
+                    <h2 class="section-title">WHERE MYSTERY BLOOMS.</h2>
+                    <p class="body-text">
+                        Crafted for the bold. PÉPÉ captures the essence of the rainforest and the glamour of the night.
+                        Notes of wild fern, deep moss, and aquatic freshness merge to create a scent that is undeniably
+                        yours.
+                    </p>
+                    <blockquote class="quote">"Because true elegance isn't loud—it lingers."</blockquote>
+
+                    <div class="olfactory-pyramid">
+                        <div class="note"><strong>Top:</strong> Roses, Crisp Bergamot, Wild Fern</div>
+                        <div class="note"><strong>Heart:</strong> Emerald Orchid, White Jasmine</div>
+                        <div class="note"><strong>Base:</strong> Oakmoss, Vetiver, Creamy Sandalwood</div>
+                    </div>
+
+                    <div class="price-action">
+                        <span class="price">$145.00</span>
+                        <button class="btn btn-gold" onclick="addToCart('PÉPÉ')">Shop Pépé</button>
+                    </div>
+                </div>
+            </div>
+            <div class="image-side">
+                <img src="assets/pepe_model.png" alt="Model holding PÉPÉ">
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 2: ROYAL -->
+    <section id="royal" class="product-section royal-section">
+        <div class="parallax-bg"></div>
+        <div class="royal-content-wrapper">
+            <div class="royal-text-layer">
+                <h2 class="massive-text">ROYAL</h2>
+            </div>
+            <div class="royal-image-layer reveal">
+                <img src="assets/royal_gentleman.png" alt="Gentleman with ROYAL perfume">
+            </div>
+            <div class="royal-details reveal delay-1">
+                <h3 class="overlay-headline">THE MODERN GENTLEMAN.</h3>
+                <p class="overlay-subtext">Warm amber, spiced leather, and executive confidence. Royal is not just a
+                    scent; it is a state of mind.</p>
+
+                <div class="olfactory-list">
+                    <span>Saffron</span> • <span>Aged Leather</span> • <span>Golden Amber</span>
+                </div>
+
+                <div class="price-action">
+                    <span class="price text-dark">$165.00</span>
+                    <button class="btn btn-black" onclick="addToCart('ROYAL')">Acquire Royal</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about-section">
+        <div class="about-container reveal">
+            <h2 class="about-title">THE MARK OF IDENTITY</h2>
+            <h3 class="about-subtitle">WE DON’T JUST CRAFT SCENTS. WE CRAFT SIGNATURES.</h3>
+
+            <div class="about-grid">
+                <div class="about-column">
+                    <h4>The Meaning</h4>
+                    <p>In a world filled with noise, true presence is often silent. The name ÌLÀ translates to "The
+                        Mark" or "The Line"—a symbol of identity, heritage, and distinction. For generations, the mark
+                        has been a way to tell the world who you are and where you come from without speaking a single
+                        word.</p>
+                </div>
+                <div class="about-column">
+                    <h4>The Philosophy</h4>
+                    <p>Our philosophy is rooted in duality—the balance between the raw beauty of the earth and the
+                        refined elegance of royalty. We bottle the alchemy of the rainforest to remind you of your
+                        connection to the earth, and distill the essence of command to remind you of your power.</p>
+                </div>
+            </div>
+
+            <p class="about-footer">Your scent is your story. Make your mark.</p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="footer-content">
+            <div class="newsletter">
+                <h4>Sign up for early access to new drops.</h4>
+                <form class="signup-form" onsubmit="event.preventDefault(); alert('Subscribed!');">
+                    <input type="email" placeholder="Email Address">
+                    <button type="submit">Follow Us</button>
+                </form>
+            </div>
+            <div class="socials">
+                <a href="#">Instagram</a>
+                <a href="#">Twitter</a>
+            </div>
+            <p class="copyright">© 2026 ÌLÀ Scents.</p>
+        </div>
+    </footer>
+
+    <script src="scripts/script.js"></script>
+</body>
+
+</html>
